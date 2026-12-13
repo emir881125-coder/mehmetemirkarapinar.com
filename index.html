@@ -42,7 +42,7 @@ a{color:inherit}
 @keyframes preOut{to{transform:translateY(-100%);visibility:hidden}}
 #cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--sun);pointer-events:none;z-index:90;transition:width .3s,height .3s,margin .3s}
 #cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;opacity:.85}
-@media (hover:none){#cur{display:none}}
+@media (hover:none){#cur{opacity:0;transition:opacity .4s,width .3s,height .3s,margin .3s}#cur.on{opacity:1}}
 </style>
 <div id="pre" aria-hidden="true"><div class="sun"></div><span>Emir Karapınar — portfolyo</span><b id="cnt">000</b></div>
 <div id="cur" aria-hidden="true"></div>
@@ -377,7 +377,18 @@ const drag=el=>{el.addEventListener('pointerdown',e=>{const p=el.offsetParent.ge
  const mv=ev=>{el.style.left=Math.max(0,Math.min(p.width-r.width,ev.clientX-p.left-ox))+'px';el.style.top=Math.max(0,Math.min(p.height-r.height,ev.clientY-p.top-oy))+'px'};
  const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up)};
  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up)})};
-$$('.chip').forEach(drag);if(innerWidth>760)$$('.card').forEach(drag);
+const mob=innerWidth<=760;
+if(mob){[[5,13],[44,19],[8,25],[55,31],[12,37],[62,12]].forEach((q,i)=>{const c=$$('#top .chip')[i];if(c){c.style.left=q[0]+'%';c.style.top=q[1]+'%'}})}
+$$('.chip').forEach(drag);
+if(!mob)$$('.card').forEach(drag);
+else $$('.card').forEach(el=>{let sx,sy,on=false;el.style.transform='';
+ el.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;sy=e.clientY;el.setPointerCapture(e.pointerId);el.style.transition='none';el.style.zIndex=++z});
+ el.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;el.style.transform='translate('+dx+'px,'+dy*.4+'px) rotate('+dx/18+'deg)'});
+ const end=()=>{if(!on)return;on=false;el.style.transition='transform .6s cubic-bezier(.2,1.4,.3,1)';el.style.transform=''};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)});
+/* touch cursor: show the dot under the finger */
+let ct;addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){px=kx=e.clientX;py=ky=e.clientY;cur.classList.add('on');clearTimeout(ct)}});
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){ct=setTimeout(()=>cur.classList.remove('on'),700)}});
 
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
@@ -411,18 +422,12 @@ $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writ
 #top{min-height:88svh}
 #top{padding-top:84px}
 #top .chip{padding:7px 13px;font-size:12.5px}
-#top .chip:nth-of-type(1){left:5%!important;top:13%!important}
-#top .chip:nth-of-type(2){left:44%!important;top:19%!important}
-#top .chip:nth-of-type(3){left:8%!important;top:25%!important}
-#top .chip:nth-of-type(4){left:55%!important;top:31%!important}
-#top .chip:nth-of-type(5){left:12%!important;top:37%!important}
-#top .chip:nth-of-type(6){left:62%!important;top:12%!important}
 .hsun{width:150px;right:-30px;top:9vh}
 #top h1{font-size:clamp(46px,15vw,80px)}
 .hfoot{gap:14px;margin-top:24px;font-size:15px}
 .board{height:auto;display:grid;gap:16px;margin-top:28px;padding-bottom:64px}
-.card{position:relative;left:auto!important;top:auto!important;width:100%;cursor:default}
-.card:nth-child(odd){transform:rotate(-1.2deg)!important}.card:nth-child(even){transform:rotate(1.2deg)!important}
+.card{position:relative;left:auto!important;top:auto!important;width:100%;cursor:grab;touch-action:pan-y}
+.card:nth-child(odd){rotate:-1.2deg}.card:nth-child(even){rotate:1.2deg}
 #iletisim h2{font-size:clamp(52px,16vw,90px)}
 .mail{font-size:clamp(17px,5.2vw,24px);word-break:break-all;margin-top:28px}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
