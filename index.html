@@ -37,8 +37,8 @@ a{color:inherit}
 <body>
 
 <style>
-#pre{position:fixed;inset:0;z-index:100;background:var(--deep);color:var(--on-deep);display:grid;place-items:center;animation:preOut .8s cubic-bezier(.7,0,.2,1) 2.1s forwards}
-#pre .sun{width:14vmin;aspect-ratio:1;border-radius:50%;background:var(--sun);animation:grow 2s cubic-bezier(.6,0,.2,1) forwards}
+#pre{position:fixed;inset:0;z-index:100;background:var(--deep);color:var(--on-deep);display:grid;place-items:center;animation:preOut .8s cubic-bezier(.7,0,.2,1) 1.3s forwards}
+#pre .sun{width:14vmin;aspect-ratio:1;border-radius:50%;background:var(--sun);animation:grow 1.2s cubic-bezier(.6,0,.2,1) forwards}
 #pre b{position:absolute;bottom:4vh;right:4vw;font:800 clamp(64px,14vw,200px)/1 Archivo;font-variation-settings:"wdth" 62}
 #pre span{position:absolute;bottom:5vh;left:4vw;font-size:14px;opacity:.7}
 @keyframes grow{from{transform:scale(.1)}to{transform:scale(1)}}
@@ -208,7 +208,7 @@ nav .logo{font-weight:600}
 <h2><span class="ln"><span>Parçalar</span></span></h2>
 <p class="sub fade">Her projenin tamamını değil, bir anını gösteriyorum: sorduğum soruyu, denediğim şeyi ve sonunda neye karar verdiğimi.</p>
 <div id="frags"></div>
-<p class="note">Soru, Deneme ve Karar metinleri Behance açıklamalarından ve proje dosyalarından türetilmiş bir taslaktır. Sitedeki kesitler sessiz; videoların tamamı YouTube’da.</p>
+<p class="note">Soru, Çalışma ve Sonuç metinleri Behance açıklamalarından ve proje dosyalarından türetilmiş bir taslaktır. Sitedeki kesitler sessiz; videoların tamamı YouTube’da.</p>
 </div></section>
 
 <style>
@@ -278,9 +278,9 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* preloader counter */
 const cnt=$('#cnt');let n=0;const t0=performance.now();
-const tick=t=>{n=Math.min(100,Math.round((t-t0)/20));cnt.textContent=String(n).padStart(3,'0');if(n<100)requestAnimationFrame(tick)};
+const tick=t=>{n=Math.min(100,Math.round((t-t0)/12));cnt.textContent=String(n).padStart(3,'0');if(n<100)requestAnimationFrame(tick)};
 requestAnimationFrame(tick);
-setTimeout(()=>$$('#top .ln').forEach((l,i)=>setTimeout(()=>l.classList.add('in'),i*140)),reduce?0:2300);
+setTimeout(()=>$$('#top .ln').forEach((l,i)=>setTimeout(()=>l.classList.add('in'),i*140)),reduce?0:1500);
 
 /* clock */
 
