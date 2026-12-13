@@ -188,7 +188,7 @@ nav .logo{font-weight:600}
 .frag:nth-child(2n) .fv{order:-1}
 .fmeta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .fmeta span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
-.frag h3{font-size:clamp(40px,5.5vw,80px);text-transform:uppercase;margin-bottom:24px}
+.frag h3{font-size:clamp(34px,4.4vw,68px);overflow-wrap:anywhere;hyphens:auto;text-transform:uppercase;margin-bottom:24px}
 .frag dl{margin:0;display:grid;gap:18px}
 .frag dt{font:italic 400 22px/1 "Instrument Serif";color:var(--sun);margin-bottom:4px}
 .frag dd{margin:0;max-width:48ch}
@@ -378,7 +378,7 @@ const notes=[
  ['Işık = his','Blender’da öğrendim, afişte de geçerli.']
 ];
 const pos=[[2,6],[30,2],[58,10],[8,46],[40,42],[68,50]];
-$('#board').innerHTML=notes.map((c,i)=>'<div class="card" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%;transform:rotate('+((i%3-1)*4)+'deg)"><b>'+c[0]+'</b>'+c[1]+(i===0?'<small>Örnek notlar — kendi cümlelerinle değiştir</small>':'')+'</div>').join('');
+$('#board').innerHTML=notes.map((c,i)=>'<div class="card" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%;transform:rotate('+((i%3-1)*4)+'deg)"><b>'+c[0]+'</b>'+c[1]+''+'</div>').join('');
 
 /* draggable */
 let z=10;
