@@ -367,7 +367,7 @@ $('#yr').innerHTML=yol.map(y=>'<div class="yr fade"><b>'+y[0]+'</b><h3>'+y[1]+'<
 $('#tools').innerHTML=['Photoshop','Illustrator','InDesign','Premiere Pro','After Effects','XD','Blender','İngilizce B1'].map((t,i)=>'<span>'+t+'</span>').join('');
 /* youtube: silent looping preview, loaded when the card comes into view */
 const ytio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const a=e.target;ytio.unobserve(a);const id=a.dataset.yt;const fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3';fr.allow='autoplay; encrypted-media';fr.tabIndex=-1;fr.title='Video önizleme';fr.onload=()=>setTimeout(()=>fr.classList.add('on'),1200);a.appendChild(fr)}),{rootMargin:'200px'});
-$$('.art.ytbg').forEach(a=>ytio.observe(a));
+/* $$('.art.ytbg').forEach(a=>ytio.observe(a)); (devre dışı: kendi kesitleri gelene kadar düz görsel) */
 /* notebook cards */
 const notes=[
  ['Önce ses.','Kurguya müzikten ve konuşmadan başlıyorum. Görüntü sonra yerine oturuyor.'],
