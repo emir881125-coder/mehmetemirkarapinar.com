@@ -353,7 +353,7 @@ const frags=[
  {t:'İzometrik oda',tags:['3B modelleme','Render','Topoloji'],img:'oda.webp',u:'251462885/zometrik-Oda-Low-Poly-Diorama-Modelleme-Calsmalar',a:'Güzel bir render’ın arkasında ne var?',b:'Kendimi geliştirmek için izometrik bir iç mekân ve low-poly diorama evler modelledim.',c:'Final render’ları tel kafes görünümleriyle yan yana koydum. Sadece sonucu değil, temiz topolojiyi de gösteriyorum.',cap:'3B modelleme final: perspektif render'},
  {t:'İllüstrasyon & reprodüksiyon',tags:['İllüstrasyon','Reprodüksiyon'],img:'mucha.webp',pos:'50% 22%',u:'251462965/lluestrasyon-Reprodueksiyon-Grafik-Tasarm-Calsmalar',a:'Göz ve el nasıl eğitilir?',b:'Okulda ve kişisel olarak özgün grafikler, dijital illüstrasyonlar ve sanatsal reprodüksiyonlar ürettim.',c:'Bugünkü bütün işlerimin altında duran temel bu.',cap:'Alfons Mucha’dan reprodüksiyon çalışması'}
 ];
-$('#frags').innerHTML=frags.map(f=>'<article class="frag fade"><div><div class="fmeta">'+f.tags.map(x=>'<span>'+x+'</span>').join('')+'</div><h3>'+f.t.replace(/ & /g,' &\u00a0').split(' ').map(w=>'<span class="tw">'+w+'</span>').join('')+'</h3><dl><div><dt>Soru</dt><dd>'+f.a+'</dd></div><div><dt>Çalışma</dt><dd>'+f.b+'</dd></div><div><dt>Sonuç</dt><dd>'+f.c+'</dd></div></dl>'+(f.yt?'<a class="bh" href="https://www.youtube.com/watch?v='+f.yt+'">YouTube’da aç →</a> ':'')+(f.u?'<a class="bh" href="'+B+f.u+'">Behance’te gör →</a>':'')+'</div><div class="fv"><div class="art'+(f.yt&&!f.v?' ytbg" data-yt="'+f.yt+'"':'"')+'>'+media(f)+'</div><small>'+f.cap+'</small></div></article>').join('');
+$('#frags').innerHTML=frags.map(f=>'<article class="frag fade"><div><div class="fmeta">'+f.tags.map(x=>'<span>'+x+'</span>').join('')+'</div><h3>'+f.t.replace(/ & /g,'\u00a0& ').split(' ').map(w=>'<span class="tw">'+w+'</span>').join('')+'</h3><dl><div><dt>Soru</dt><dd>'+f.a+'</dd></div><div><dt>Çalışma</dt><dd>'+f.b+'</dd></div><div><dt>Sonuç</dt><dd>'+f.c+'</dd></div></dl>'+(f.yt?'<a class="bh" href="https://www.youtube.com/watch?v='+f.yt+'">YouTube’da aç →</a> ':'')+(f.u?'<a class="bh" href="'+B+f.u+'">Behance’te gör →</a>':'')+'</div><div class="fv"><div class="art'+(f.yt&&!f.v?' ytbg" data-yt="'+f.yt+'"':'"')+'>'+media(f)+'</div><small>'+f.cap+'</small></div></article>').join('');
 
 /* yol */
 const yol=[
@@ -365,7 +365,7 @@ const yol=[
  ['2022–26','Görsel İletişim Tasarımı','Lisans, Düzce Üniversitesi','Eğitimim boyunca birçok farklı alanda çalıştım. Kamera ve ışık kullanımı, süreç yönetimi, kurumsal kimlik tasarımı, video kurgu ve motion graphics üzerine eğitim aldım; bir işi baştan sona planlamayı burada öğrendim.']
 ];
 $('#yr').innerHTML=yol.map(y=>'<div class="yr fade"><b>'+y[0]+'</b><h3>'+y[1]+'<span>'+y[2]+'</span></h3><p>'+y[3]+'</p></div>').join('');
-$('#tools').innerHTML=['Photoshop','Illustrator','InDesign','Premiere Pro','After Effects','XD','Blender','İngilizce B1'].map((t,i)=>'<span>'+t+'</span>').join('');
+$('#tools').innerHTML=['Photoshop','Illustrator','InDesign','Premiere Pro','After Effects','XD','Blender'].map((t,i)=>'<span>'+t+'</span>').join('');
 /* youtube: silent looping preview, loaded when the card comes into view */
 const ytio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const a=e.target;ytio.unobserve(a);const id=a.dataset.yt;const fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3';fr.allow='autoplay; encrypted-media';fr.tabIndex=-1;fr.title='Video önizleme';fr.onload=()=>setTimeout(()=>fr.classList.add('on'),1200);a.appendChild(fr)}),{rootMargin:'200px'});
 /* $$('.art.ytbg').forEach(a=>ytio.observe(a)); (devre dışı: kendi kesitleri gelene kadar düz görsel) */
@@ -420,7 +420,7 @@ const onScroll=()=>{
  hsun.style.transform='translateY('+(y*.35)+'px) scale('+(1+y/vh*.4)+')';
  const mr=man.getBoundingClientRect(),mp=Math.min(1,Math.max(0,(vh*.85-mr.top)/(mr.height+vh*.35)));
  const on=Math.round(mp*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<on));
- if(innerWidth>760){const r=hs.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));track.style.transform='translateX('+(-p*(track.scrollWidth-innerWidth))+'px)';barI.style.width=p*100+'%'}
+ if(innerWidth>760){const ov=Math.max(0,track.scrollWidth-innerWidth);const want=ov>0?(vh+ov*1.2)+'px':'auto';if(hs.style.height!==want){hs.style.height=want;hs.querySelector('.hs-in').style.position=ov>0?'sticky':'static'}const r=hs.getBoundingClientRect(),p=ov>0?Math.min(1,Math.max(0,-r.top/(r.height-vh))):0;track.style.transform='translateX('+(-p*(track.scrollWidth-innerWidth))+'px)';barI.style.width=p*100+'%'}
  const fr=fsun.parentElement.getBoundingClientRect();fsun.style.transform='translateY('+(-Math.max(0,vh-fr.top)*.25)+'px)';
 };
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
