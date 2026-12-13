@@ -233,7 +233,7 @@ nav .logo{font-weight:600}
 .card small{display:block;margin-top:14px;opacity:.6;font-size:13px}
 </style>
 <section id="defter"><div class="wrap">
-<p class="lab">Defterden — kartları dağıt</p>
+<p class="lab">Defterden<span>&nbsp;— kartları dağıt</span></p>
 <h2><span class="ln"><span>Not <em>aldıklarım</em></span></span></h2>
 <div class="board" id="board"></div>
 </div></section>
@@ -377,7 +377,7 @@ const drag=el=>{el.addEventListener('pointerdown',e=>{const p=el.offsetParent.ge
  const mv=ev=>{el.style.left=Math.max(0,Math.min(p.width-r.width,ev.clientX-p.left-ox))+'px';el.style.top=Math.max(0,Math.min(p.height-r.height,ev.clientY-p.top-oy))+'px'};
  const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up)};
  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up)})};
-$$('.chip,.card').forEach(drag);
+$$('.chip').forEach(drag);if(innerWidth>760)$$('.card').forEach(drag);
 
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
@@ -405,5 +405,33 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('emirkarapinardesign@gmail.com');e.target.textContent='Kopyalandı ✓'}catch(_){e.target.textContent='emirkarapinardesign@gmail.com'}});
 }
 </script>
+<style>/* MOBILE-FIX */
+@media(max-width:760px){
+#defter .lab span{display:none}
+#top{min-height:88svh}
+#top{padding-top:84px}
+#top .chip{padding:7px 13px;font-size:12.5px}
+#top .chip:nth-of-type(1){left:5%!important;top:13%!important}
+#top .chip:nth-of-type(2){left:44%!important;top:19%!important}
+#top .chip:nth-of-type(3){left:8%!important;top:25%!important}
+#top .chip:nth-of-type(4){left:55%!important;top:31%!important}
+#top .chip:nth-of-type(5){left:12%!important;top:37%!important}
+#top .chip:nth-of-type(6){left:62%!important;top:12%!important}
+.hsun{width:150px;right:-30px;top:9vh}
+#top h1{font-size:clamp(46px,15vw,80px)}
+.hfoot{gap:14px;margin-top:24px;font-size:15px}
+.board{height:auto;display:grid;gap:16px;margin-top:28px;padding-bottom:64px}
+.card{position:relative;left:auto!important;top:auto!important;width:100%;cursor:default}
+.card:nth-child(odd){transform:rotate(-1.2deg)!important}.card:nth-child(even){transform:rotate(1.2deg)!important}
+#iletisim h2{font-size:clamp(52px,16vw,90px)}
+.mail{font-size:clamp(17px,5.2vw,24px);word-break:break-all;margin-top:28px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.links a,.links button{text-align:center;padding:12px 10px}
+.links button{grid-column:1/-1}
+footer{flex-direction:column;gap:8px;margin-top:64px}
+.fsun{width:55vw;right:-22vw;bottom:-30vw}
+.links a,.links button{background:#191917}
+}
+</style>
 </body>
 </html>
