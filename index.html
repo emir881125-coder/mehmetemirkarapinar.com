@@ -196,11 +196,9 @@ nav .logo{font-weight:600}
 .fv .art{aspect-ratio:4/3;transition:transform .8s cubic-bezier(.2,.8,.1,1)}
 .frag:hover .fv .art{transform:scale(.97) rotate(-1deg)}
 .fv small{display:block;margin-top:10px;color:var(--mute);font-size:13px}
-.fv .art.yt{position:relative;cursor:pointer}
-.play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--sun);box-shadow:0 10px 30px rgb(0 0 0/.35);transition:transform .35s cubic-bezier(.2,.8,.1,1)}
-.play::after{content:"";position:absolute;left:34px;top:26px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #111}
-.fv .art.yt:hover .play{transform:scale(1.12)}
-.fv .art iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fv .art.ytbg{position:relative}
+.fv .art.ytbg iframe{position:absolute;left:50%;top:50%;width:134%;height:134%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity 1s}
+.fv .art.ytbg iframe.on{opacity:1}
 .bh{display:inline-block;margin:26px 20px 0 0;font-weight:500;text-decoration:none;border-bottom:1px solid var(--sun);padding-bottom:2px}.bh:hover{color:var(--sun)}
 .note{font-size:13px;color:var(--mute);margin:24px 0 0}
 @media(max-width:860px){.frag{grid-template-columns:1fr}.frag:nth-child(2n) .fv{order:0}}
@@ -354,7 +352,7 @@ const frags=[
  {t:'İzometrik oda',tags:['3B modelleme','Render','Topoloji'],img:'oda.webp',u:'251462885/zometrik-Oda-Low-Poly-Diorama-Modelleme-Calsmalar',a:'Güzel bir render’ın arkasında ne var?',b:'Kendimi geliştirmek için izometrik bir iç mekân ve low-poly diorama evler modelledim.',c:'Final render’ları tel kafes görünümleriyle yan yana koydum. Sadece sonucu değil, temiz topolojiyi de gösteriyorum.',cap:'3B modelleme final: perspektif render'},
  {t:'İllüstrasyon & reprodüksiyon',tags:['İllüstrasyon','Reprodüksiyon'],img:'mucha.webp',pos:'50% 22%',u:'251462965/lluestrasyon-Reprodueksiyon-Grafik-Tasarm-Calsmalar',a:'Göz ve el nasıl eğitilir?',b:'Okulda ve kişisel olarak özgün grafikler, dijital illüstrasyonlar ve sanatsal reprodüksiyonlar ürettim.',c:'Bugünkü bütün işlerimin altında duran temel bu.',cap:'Alfons Mucha’dan reprodüksiyon çalışması'}
 ];
-$('#frags').innerHTML=frags.map(f=>'<article class="frag fade"><div><div class="fmeta">'+f.tags.map(x=>'<span>'+x+'</span>').join('')+'</div><h3>'+f.t+'</h3><dl><div><dt>Soru</dt><dd>'+f.a+'</dd></div><div><dt>Deneme</dt><dd>'+f.b+'</dd></div><div><dt>Karar</dt><dd>'+f.c+'</dd></div></dl>'+(f.yt?'<a class="bh" href="https://www.youtube.com/watch?v='+f.yt+'">YouTube’da aç →</a> ':'')+(f.u?'<a class="bh" href="'+B+f.u+'">Behance’te gör →</a>':'')+'</div><div class="fv"><div class="art'+(f.yt?' yt" data-yt="'+f.yt+'" role="button" tabindex="0" aria-label="Videoyu oynat':'')+'">'+media(f)+(f.yt?'<span class="play" aria-hidden="true"></span>':'')+'</div><small>'+f.cap+'</small></div></article>').join('');
+$('#frags').innerHTML=frags.map(f=>'<article class="frag fade"><div><div class="fmeta">'+f.tags.map(x=>'<span>'+x+'</span>').join('')+'</div><h3>'+f.t+'</h3><dl><div><dt>Soru</dt><dd>'+f.a+'</dd></div><div><dt>Deneme</dt><dd>'+f.b+'</dd></div><div><dt>Karar</dt><dd>'+f.c+'</dd></div></dl>'+(f.yt?'<a class="bh" href="https://www.youtube.com/watch?v='+f.yt+'">YouTube’da aç →</a> ':'')+(f.u?'<a class="bh" href="'+B+f.u+'">Behance’te gör →</a>':'')+'</div><div class="fv"><div class="art'+(f.yt&&!f.v?' ytbg" data-yt="'+f.yt+'"':'"')+'>'+media(f)+'</div><small>'+f.cap+'</small></div></article>').join('');
 
 /* yol */
 const yol=[
@@ -367,8 +365,9 @@ const yol=[
 ];
 $('#yr').innerHTML=yol.map(y=>'<div class="yr fade"><b>'+y[0]+'</b><h3>'+y[1]+'<span>'+y[2]+'</span></h3><p>'+y[3]+'</p></div>').join('');
 $('#tools').innerHTML=['Photoshop','Illustrator','InDesign','Premiere Pro','After Effects','XD','Blender','İngilizce B1'].map((t,i)=>'<span>'+t+'</span>').join('');
-/* youtube: click to play inside the card */
-$$('.art.yt').forEach(a=>{const go=()=>{if(a.querySelector('iframe'))return;a.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';a.classList.add('playing')};a.addEventListener('click',go);a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+/* youtube: silent looping preview, loaded when the card comes into view */
+const ytio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const a=e.target;ytio.unobserve(a);const id=a.dataset.yt;const fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3';fr.allow='autoplay; encrypted-media';fr.tabIndex=-1;fr.title='Video önizleme';fr.onload=()=>setTimeout(()=>fr.classList.add('on'),1200);a.appendChild(fr)}),{rootMargin:'200px'});
+$$('.art.ytbg').forEach(a=>ytio.observe(a));
 /* notebook cards */
 const notes=[
  ['Önce ses.','Kurguya müzikten ve konuşmadan başlıyorum. Görüntü sonra yerine oturuyor.'],
