@@ -110,11 +110,11 @@ nav .logo{font-weight:600}
 #dusunce{padding:clamp(96px,16vw,200px) 0}
 .lab{font-size:14px;color:var(--mute);margin:0 0 28px;display:flex;gap:12px;align-items:center}
 .lab::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sun)}
-#man{font:800 clamp(40px,7.4vw,124px)/.98 Archivo;font-variation-settings:"wdth" 70;text-transform:uppercase;letter-spacing:-.02em;margin:0}
+#man{font:800 clamp(40px,7.4vw,124px)/1.1 Archivo;font-variation-settings:"wdth" 70;text-transform:uppercase;letter-spacing:-.02em;margin:0}
 #man .br{display:block}
 .mansub{margin:clamp(28px,4vw,48px) 0 0 auto;max-width:40ch;font-size:17px;color:var(--mute)}
 #man .w{opacity:.14;transition:opacity .25s}#man .w.on{opacity:1}
-#man em{font-size:1.06em;text-transform:none;color:var(--sun)}
+#man em{font-size:1em;line-height:1;text-transform:none;color:var(--sun)}
 </style>
 <section id="dusunce"><div class="wrap">
 <p class="lab">Nasıl düşünüyorum</p>
@@ -188,7 +188,8 @@ nav .logo{font-weight:600}
 .frag:nth-child(2n) .fv{order:-1}
 .fmeta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .fmeta span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
-.frag h3{font-size:clamp(34px,4.4vw,68px);overflow-wrap:normal;word-break:keep-all;text-transform:uppercase;margin-bottom:24px}
+.frag h3{font-size:clamp(34px,4.4vw,68px);line-height:1.02;overflow-wrap:normal;word-break:keep-all;text-transform:uppercase;margin-bottom:26px}
+.frag h3 .tw{display:block;white-space:nowrap;padding-top:.04em}
 .frag dl{margin:0;display:grid;gap:18px}
 .frag dt{font:italic 400 22px/1 "Instrument Serif";color:var(--sun);margin-bottom:4px}
 .frag dd{margin:0;max-width:48ch}
@@ -301,7 +302,7 @@ const art=k=>{
 const media=f=>f.v?'<video src="img/'+f.v+'.mp4" poster="img/'+f.v+'.webp" autoplay muted loop playsinline></video>':f.img?'<img src="img/'+f.img+'" alt="'+(f.alt||f.t)+'" loading="lazy" style="object-position:'+(f.pos||'50% 50%')+'">':art(f.k);
 /* fields */
 const fields=[
- {k:'grafik',img:'prusias.webp',t:'Grafik',s:'Kimlik, afiş, sosyal medya',q:'Bir bakışta okunuyor mu?',p:['Grafik işte ilk testim üç saniye: telefonda kaydırırken biri durup okuyabiliyor mu? Kuralı markadan, cesareti kendimden alırım.','Her seferinde aynı şablonu tekrar etmemeye çalışırım; markanın dili sabit kalsın, kurgusu değişsin.']},
+ {k:'grafik',img:'grafik.webp',t:'Grafik',s:'Kimlik, afiş, sosyal medya',q:'Bir bakışta okunuyor mu?',p:['Grafik işte ilk testim üç saniye: telefonda kaydırırken biri durup okuyabiliyor mu? Kuralı markadan, cesareti kendimden alırım.','Her seferinde aynı şablonu tekrar etmemeye çalışırım; markanın dili sabit kalsın, kurgusu değişsin.']},
  {k:'hareket',img:'animasyon.webp',t:'Hareket',s:'Video kurgu, motion',q:'Ritim nerede kırılıyor?',p:['Kurguya görüntüden önce sesle başlarım. Konuşmanın nefes aldığı yerler, kesmenin yeri olur.','Altyazı, ses efekti ve geçiş benim için süs değil; izleyiciyi bir sonraki saniyeye taşıyan küçük kancalar.']},
  {k:'arayuz',img:'fitness.webp',t:'Arayüz',s:'UI / UX',q:'Kullanan kişi nerede takılıyor?',p:['Ekranı çizmeden önce akışı yazarım: kim geliyor, ne arıyor, nerede vazgeçiyor.','Güzel bir arayüz, fark edilmeyen arayüzdür; ama karakteri olmayan arayüz de unutulur.']},
  {k:'3b',img:'oda.webp',t:'Üç boyut',s:'Blender',q:'Işık hikâyeyi anlatıyor mu?',p:['Blender’da model kadar ışığa vakit ayırırım. Bir nesnenin neye benzediğini biçim, nasıl hissettirdiğini ışık söyler.','3B’yi çoğu zaman grafik ve hareket işlerini besleyen bir malzeme olarak kullanırım.']}
@@ -352,7 +353,7 @@ const frags=[
  {t:'İzometrik oda',tags:['3B modelleme','Render','Topoloji'],img:'oda.webp',u:'251462885/zometrik-Oda-Low-Poly-Diorama-Modelleme-Calsmalar',a:'Güzel bir render’ın arkasında ne var?',b:'Kendimi geliştirmek için izometrik bir iç mekân ve low-poly diorama evler modelledim.',c:'Final render’ları tel kafes görünümleriyle yan yana koydum. Sadece sonucu değil, temiz topolojiyi de gösteriyorum.',cap:'3B modelleme final: perspektif render'},
  {t:'İllüstrasyon & reprodüksiyon',tags:['İllüstrasyon','Reprodüksiyon'],img:'mucha.webp',pos:'50% 22%',u:'251462965/lluestrasyon-Reprodueksiyon-Grafik-Tasarm-Calsmalar',a:'Göz ve el nasıl eğitilir?',b:'Okulda ve kişisel olarak özgün grafikler, dijital illüstrasyonlar ve sanatsal reprodüksiyonlar ürettim.',c:'Bugünkü bütün işlerimin altında duran temel bu.',cap:'Alfons Mucha’dan reprodüksiyon çalışması'}
 ];
-$('#frags').innerHTML=frags.map(f=>'<article class="frag fade"><div><div class="fmeta">'+f.tags.map(x=>'<span>'+x+'</span>').join('')+'</div><h3>'+f.t+'</h3><dl><div><dt>Soru</dt><dd>'+f.a+'</dd></div><div><dt>Deneme</dt><dd>'+f.b+'</dd></div><div><dt>Karar</dt><dd>'+f.c+'</dd></div></dl>'+(f.yt?'<a class="bh" href="https://www.youtube.com/watch?v='+f.yt+'">YouTube’da aç →</a> ':'')+(f.u?'<a class="bh" href="'+B+f.u+'">Behance’te gör →</a>':'')+'</div><div class="fv"><div class="art'+(f.yt&&!f.v?' ytbg" data-yt="'+f.yt+'"':'"')+'>'+media(f)+'</div><small>'+f.cap+'</small></div></article>').join('');
+$('#frags').innerHTML=frags.map(f=>'<article class="frag fade"><div><div class="fmeta">'+f.tags.map(x=>'<span>'+x+'</span>').join('')+'</div><h3>'+f.t.replace(/ & /g,' &\u00a0').split(' ').map(w=>'<span class="tw">'+w+'</span>').join('')+'</h3><dl><div><dt>Soru</dt><dd>'+f.a+'</dd></div><div><dt>Çalışma</dt><dd>'+f.b+'</dd></div><div><dt>Sonuç</dt><dd>'+f.c+'</dd></div></dl>'+(f.yt?'<a class="bh" href="https://www.youtube.com/watch?v='+f.yt+'">YouTube’da aç →</a> ':'')+(f.u?'<a class="bh" href="'+B+f.u+'">Behance’te gör →</a>':'')+'</div><div class="fv"><div class="art'+(f.yt&&!f.v?' ytbg" data-yt="'+f.yt+'"':'"')+'>'+media(f)+'</div><small>'+f.cap+'</small></div></article>').join('');
 
 /* yol */
 const yol=[
@@ -369,7 +370,7 @@ $('#tools').innerHTML=['Photoshop','Illustrator','InDesign','Premiere Pro','Afte
 const ytio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const a=e.target;ytio.unobserve(a);const id=a.dataset.yt;const fr=document.createElement('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&iv_load_policy=3';fr.allow='autoplay; encrypted-media';fr.tabIndex=-1;fr.title='Video önizleme';fr.onload=()=>setTimeout(()=>fr.classList.add('on'),1200);a.appendChild(fr)}),{rootMargin:'200px'});
 /* $$('.art.ytbg').forEach(a=>ytio.observe(a)); (devre dışı: kendi kesitleri gelene kadar düz görsel) */
 /* fit project titles: shrink until the longest word fits on one line */
-const fitT=()=>$$('.frag h3').forEach(h=>{h.style.fontSize='';let fs=parseFloat(getComputedStyle(h).fontSize);const w=h.clientWidth;const words=h.textContent.split(/\s+/);const m=document.createElement('span');m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit;text-transform:inherit;font-variation-settings:inherit';h.appendChild(m);let max=0;words.forEach(x=>{m.textContent=x;max=Math.max(max,m.offsetWidth)});m.remove();if(max>w)h.style.fontSize=Math.floor(fs*w/max*0.97)+'px'});
+const fitT=()=>{const hs=$$('.frag h3');hs.forEach(h=>h.style.fontSize='');let k=1;hs.forEach(h=>{const w=h.clientWidth;h.querySelectorAll('.tw').forEach(t=>{const r=w/t.scrollWidth;if(r<k)k=r})});const fs=parseFloat(getComputedStyle(hs[0]).fontSize)*Math.min(1,k*0.97);hs.forEach(h=>h.style.fontSize=fs+'px')};
 document.fonts.ready.then(fitT);addEventListener('resize',fitT);
 /* notebook cards */
 const notes=[
