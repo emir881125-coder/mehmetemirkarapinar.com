@@ -18,10 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<script>{const d=document.documentElement;d.classList.add('js');let th='dark',lg='tr';try{th=localStorage.getItem('theme')||'dark';lg=localStorage.getItem('lang')||'tr';if(sessionStorage.getItem('nopre')){d.classList.add('nopre');sessionStorage.removeItem('nopre')}}catch(_){}d.dataset.theme=th;d.lang=lg}</script>
 <style>
 :root{color-scheme:dark;--bg:light-dark(#f3f2ee,#0e0e0d);--ink:light-dark(#111110,#f1efe9);--mute:light-dark(#6d6b65,#9a978f);--line:light-dark(#d9d6cf,#2a2926);--sun:#ff4d1f;--deep:light-dark(#111110,#191917);--on-deep:#f1efe9}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+.nopre #pre{display:none}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Archivo,sans-serif;font-variation-settings:"wdth" 70;font-weight:800;line-height:.92;margin:0;letter-spacing:-.02em}
@@ -47,7 +48,7 @@ a{color:inherit}
 #cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;opacity:.85}
 @media (hover:none){#cur{opacity:0;transition:opacity .4s,width .3s,height .3s,margin .3s}#cur.on{opacity:1}}
 </style>
-<div id="pre" aria-hidden="true"><div class="sun"></div><span>Emir Karapınar — portfolyo</span><b id="cnt">000</b></div>
+<div id="pre" aria-hidden="true"><div class="sun"></div><span data-en="Emir Karapınar — portfolio">Emir Karapınar — portfolyo</span><b id="cnt">000</b></div>
 <div id="cur" aria-hidden="true"></div>
 
 <style>
@@ -56,12 +57,17 @@ nav .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
 nav a{text-decoration:none}nav a:hover{text-decoration:underline}
 nav .logo{font-weight:600}
+.tg{display:flex;gap:8px;margin-left:auto;margin-right:8px}
+.tg button{font:600 12px/1 Inter;letter-spacing:.04em;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;height:30px;min-width:40px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tg button:hover{background:#fff;color:#000}
+.tg svg{width:14px;height:14px}
 @media(max-width:760px){nav ul,#clock{display:none}}
 </style>
 <nav><div class="wrap">
 <a class="logo" href="#top">Emir Karapınar</a>
-<ul><li><a href="#dusunce">Düşünce</a></li><li><a href="#alanlar">Alanlar</a></li><li><a href="#surec">Süreç</a></li><li><a href="#parcalar">Parçalar</a></li><li><a href="#yol">Yol</a></li><li><a href="#defter">Defter</a></li></ul>
-<a href="#iletisim">Merhaba de →</a>
+<ul><li><a href="#dusunce" data-en="Thinking">Düşünce</a></li><li><a href="#alanlar" data-en="Fields">Alanlar</a></li><li><a href="#surec" data-en="Process">Süreç</a></li><li><a href="#parcalar" data-en="Pieces">Parçalar</a></li><li><a href="#yol" data-en="Path">Yol</a></li><li><a href="#defter" data-en="Notebook">Defter</a></li></ul>
+<div class="tg"><button id="lang" type="button" aria-label="Dil / Language">EN</button><button id="theme" type="button" aria-label="Tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button></div>
+<a href="#iletisim" data-en="Say hello →">Merhaba de →</a>
 </div></nav>
 
 <style>
@@ -85,14 +91,14 @@ nav .logo{font-weight:600}
 <span class="chip o" style="left:38%;top:30%">After Effects</span>
 <span class="chip l" style="left:62%;top:16%">Premiere Pro</span>
 <span class="chip" style="left:24%;top:40%">Illustrator</span>
-<span class="chip l" style="left:66%;top:40%">kâğıt & kalem</span>
-<span class="chip o" style="left:78%;top:30%">bol çay</span>
+<span class="chip l" style="left:66%;top:40%" data-en="pen &amp;amp; paper">kâğıt & kalem</span>
+<span class="chip o" style="left:78%;top:30%" data-en="lots of tea">bol çay</span>
 <div class="wrap">
-<h1><span class="ln"><span>Bakmayı</span></span><span class="ln"><span><em>tasarlıyorum.</em></span></span></h1>
+<h1><span class="ln"><span data-en="Designing">Bakmayı</span></span><span class="ln"><span data-en="&lt;em&gt;the gaze.&lt;/em&gt;"><em>tasarlıyorum.</em></span></span></h1>
 <div class="hfoot fade">
-<p>Ben Emir. Görsel iletişim tasarımcısıyım; grafik, hareket, arayüz ve 3B arasında gidip geliyorum.</p>
-<p>Bu bir galeri değil. İşlerin arkasındaki soruları, denemeleri ve kararları topladığım bir defter.</p>
-<p class="m">Yeni işlere ve ekiplere açık</p>
+<p data-en="I’m Emir, a visual communication designer moving between graphics, motion, interfaces and 3D.">Ben Emir. Görsel iletişim tasarımcısıyım; grafik, hareket, arayüz ve 3B arasında gidip geliyorum.</p>
+<p data-en="This isn’t a gallery. It’s a notebook of the questions, attempts and decisions behind the work.">Bu bir galeri değil. İşlerin arkasındaki soruları, denemeleri ve kararları topladığım bir defter.</p>
+<p class="m" data-en="Open to new projects and teams">Yeni işlere ve ekiplere açık</p>
 </div>
 </div>
 </header>
@@ -117,9 +123,9 @@ nav .logo{font-weight:600}
 #man em{font-size:1em;line-height:1;text-transform:none;color:var(--sun)}
 </style>
 <section id="dusunce"><div class="wrap">
-<p class="lab">Nasıl düşünüyorum</p>
-<p id="man">Tasarım süs değil. <em>Algıyı</em> yönlendirme tercihidir.</p>
-<p class="mansub fade">Önce kimin, nerede ve kaç saniye bakacağını sorarım. Kaydırılan bir reels ile duvarda haftalarca duran bir afiş aynı dili konuşamaz.</p>
+<p class="lab" data-en="How I think">Nasıl düşünüyorum</p>
+<p id="man" data-en="Design isn’t decoration. It’s a choice that &lt;em&gt;guides&lt;/em&gt; perception.">Tasarım süs değil. <em>Algıyı</em> yönlendirme tercihidir.</p>
+<p class="mansub fade" data-en="First I ask who will look, where, and for how many seconds. A reel that gets scrolled past and a poster that stays on a wall for weeks can’t speak the same language.">Önce kimin, nerede ve kaç saniye bakacağını sorarım. Kaydırılan bir reels ile duvarda haftalarca duran bir afiş aynı dili konuşamaz.</p>
 </div></section>
 
 <style>
@@ -145,7 +151,7 @@ nav .logo{font-weight:600}
 @media(hover:none){#pv{display:none}}
 </style>
 <section id="alanlar"><div class="wrap">
-<p class="lab">Alanlar — birine tıkla, aç</p>
+<p class="lab" data-en="Fields — click one to open">Alanlar — birine tıkla, aç</p>
 <div id="rows"></div>
 </div></section>
 <div id="pv" class="art" aria-hidden="true"></div>
@@ -175,7 +181,7 @@ nav .logo{font-weight:600}
 @media(max-width:760px){.hs{height:auto;padding:96px 0}.hs-in{position:static;height:auto}.track{flex-direction:column;padding:0 16px;transform:none!important}.step{width:100%;min-height:0}.bar{display:none}}
 </style>
 <section id="surec"><div class="hs" id="hs"><div class="hs-in">
-<div class="wrap hs-top"><h2>Bir iş<br>nasıl <em>oluşur</em></h2></div>
+<div class="wrap hs-top"><h2 data-en="How a piece&lt;br&gt;comes &lt;em&gt;together&lt;/em&gt;">Bir iş<br>nasıl <em>oluşur</em></h2></div>
 <div class="track" id="track"></div>
 <div class="wrap"><div class="bar"><i id="barI"></i></div></div>
 </div></div></section>
@@ -205,10 +211,10 @@ nav .logo{font-weight:600}
 @media(max-width:860px){.frag{grid-template-columns:1fr}.frag:nth-child(2n) .fv{order:0}}
 </style>
 <section id="parcalar"><div class="wrap">
-<h2><span class="ln"><span>Parçalar</span></span></h2>
-<p class="sub fade">Her projenin tamamını değil, bir anını gösteriyorum: sorduğum soruyu, denediğim şeyi ve sonunda neye karar verdiğimi.</p>
+<h2><span class="ln"><span data-en="Pieces">Parçalar</span></span></h2>
+<p class="sub fade" data-en="I don’t show every project in full, just one moment of each: the question I asked, what I tried and what I finally decided.">Her projenin tamamını değil, bir anını gösteriyorum: sorduğum soruyu, denediğim şeyi ve sonunda neye karar verdiğimi.</p>
 <div id="frags"></div>
-<p class="note">Soru, Çalışma ve Sonuç metinleri proje dosyalarından özetlenmiştir. Sitedeki kesitler sessiz; videoların tamamı YouTube’da.</p>
+<p class="note" data-en="The Question, Work and Outcome texts are summarised from the project files. Clips on the site are silent; the full videos are on YouTube.">Soru, Çalışma ve Sonuç metinleri proje dosyalarından özetlenmiştir. Sitedeki kesitler sessiz; videoların tamamı YouTube’da.</p>
 </div></section>
 
 <style>
@@ -223,8 +229,8 @@ nav .logo{font-weight:600}
 @media(max-width:760px){.yr{grid-template-columns:1fr;gap:6px}}
 </style>
 <section id="yol"><div class="wrap">
-<p class="lab">Deneyim ve eğitim</p>
-<h2><span class="ln"><span>Buraya <em>nasıl</em> geldim</span></span></h2>
+<p class="lab" data-en="Experience &amp;amp; education">Deneyim ve eğitim</p>
+<h2><span class="ln"><span data-en="How I &lt;em&gt;got&lt;/em&gt; here">Buraya <em>nasıl</em> geldim</span></span></h2>
 <div id="yr"></div>
 <div class="tools" id="tools"></div>
 </div></section>
@@ -240,8 +246,8 @@ nav .logo{font-weight:600}
 .card small{display:block;margin-top:14px;opacity:.6;font-size:13px}
 </style>
 <section id="defter"><div class="wrap">
-<p class="lab">Defterden<span>&nbsp;— kartları dağıt</span></p>
-<h2><span class="ln"><span>Not <em>aldıklarım</em></span></span></h2>
+<p class="lab" data-en="From the notebook&lt;span&gt;&amp;nbsp;— scatter the cards&lt;/span&gt;">Defterden<span>&nbsp;— kartları dağıt</span></p>
+<h2><span class="ln"><span data-en="Things I &lt;em&gt;noted&lt;/em&gt;">Not <em>aldıklarım</em></span></span></h2>
 <div class="board" id="board"></div>
 </div></section>
 
@@ -259,15 +265,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
 <section id="iletisim">
 <div class="fsun" id="fsun"></div>
 <div class="wrap">
-<p class="lab" style="color:#9a978f">İletişim</p>
-<h2><span class="ln"><span>Bir şey</span></span><span class="ln"><span><em>yapalım.</em></span></span></h2>
+<p class="lab" style="color:#9a978f" data-en="Contact">İletişim</p>
+<h2><span class="ln"><span data-en="Let’s make">Bir şey</span></span><span class="ln"><span data-en="&lt;em&gt;something.&lt;/em&gt;"><em>yapalım.</em></span></span></h2>
 <a class="mail" href="mailto:emirkarapinardesign@gmail.com">emirkarapinardesign@gmail.com</a>
 <div class="links">
-<button id="copy" type="button">Adresi kopyala</button>
+<button id="copy" type="button" data-en="Copy address">Adresi kopyala</button>
 <a href="https://www.behance.net/emirkarapnar">Behance</a>
 <a href="https://www.linkedin.com/in/emirkarapinar/">LinkedIn</a>
 </div>
-<footer><span>© 2026 Mehmet Emir Karapınar</span><span>Görsel İletişim Tasarımı, Düzce Üniversitesi</span><a href="#top">Başa dön ↑</a></footer>
+<footer><span>© 2026 Mehmet Emir Karapınar</span><span data-en="Visual Communication Design, Düzce University">Görsel İletişim Tasarımı, Düzce Üniversitesi</span><a href="#top" data-en="Back to top ↑">Başa dön ↑</a></footer>
 </div>
 </section>
 
@@ -275,18 +281,27 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const DE=document.documentElement,EN=DE.lang==='en',NP=DE.classList.contains('nopre');
+if(EN){$$('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);document.title='Mehmet Emir Karapınar — Visual Communication Designer'}
+const LB=EN?['Question','Work','Outcome','Open on YouTube →','View on Behance →','Copied ✓']:['Soru','Çalışma','Sonuç','YouTube’da aç →','Behance’te gör →','Kopyalandı ✓'];
+/* toggles */
+const SUN=$('#theme').innerHTML,MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const setTC=()=>{const L=DE.dataset.theme==='light',m=$('meta[name=theme-color]');if(m)m.content=L?'#f3f2ee':'#0e0e0d';$('#theme').innerHTML=L?MOON:SUN;$('#theme').setAttribute('aria-label',L?(EN?'Dark mode':'Karanlık mod'):(EN?'Light mode':'Aydınlık mod'))};setTC();
+$('#lang').textContent=EN?'TR':'EN';
+$('#lang').addEventListener('click',()=>{try{localStorage.setItem('lang',EN?'tr':'en');sessionStorage.setItem('nopre','1')}catch(_){}location.reload()});
+$('#theme').addEventListener('click',()=>{const t=DE.dataset.theme==='light'?'dark':'light';DE.dataset.theme=t;setTC();try{localStorage.setItem('theme',t)}catch(_){}});
 
 /* preloader counter */
 const cnt=$('#cnt');let n=0;const t0=performance.now();
 const tick=t=>{n=Math.min(100,Math.round((t-t0)/12));cnt.textContent=String(n).padStart(3,'0');if(n<100)requestAnimationFrame(tick)};
 requestAnimationFrame(tick);
-setTimeout(()=>$$('#top .ln').forEach((l,i)=>setTimeout(()=>l.classList.add('in'),i*140)),reduce?0:1500);
+setTimeout(()=>$$('#top .ln').forEach((l,i)=>setTimeout(()=>l.classList.add('in'),i*140)),reduce||NP?0:1500);
 
 /* clock */
 
 
 /* marquee */
-const mqT=['Grafik','<i>hareket</i>','Arayüz','<i>üç boyut</i>','Kurgu','<i>marka</i>'];
+const mqT=EN?['Graphics','<i>motion</i>','Interface','<i>3D</i>','Editing','<i>brand</i>']:['Grafik','<i>hareket</i>','Arayüz','<i>üç boyut</i>','Kurgu','<i>marka</i>'];
 const once=mqT.map(w=>'<span>'+w+'</span><span class="dot"></span>').join('');
 $('#mq').innerHTML=once+once;
 
@@ -307,6 +322,7 @@ const fields=[
  {k:'arayuz',img:'fitness.webp',t:'Arayüz',s:'UI / UX',q:'Kullanan kişi nerede takılıyor?',p:['Ekranı çizmeden önce akışı yazarım: kim geliyor, ne arıyor, nerede vazgeçiyor.','Güzel bir arayüz, fark edilmeyen arayüzdür; ama karakteri olmayan arayüz de unutulur.']},
  {k:'3b',img:'oda.webp',t:'Üç boyut',s:'Blender',q:'Işık hikâyeyi anlatıyor mu?',p:['Blender’da model kadar ışığa vakit ayırırım. Bir nesnenin neye benzediğini biçim, nasıl hissettirdiğini ışık söyler.','3B’yi çoğu zaman grafik ve hareket işlerini besleyen bir malzeme olarak kullanırım.']}
 ];
+if(EN)[{"t": "Graphics", "s": "Identity, posters, social media", "q": "Can it be read at a glance?", "p": ["My first test for graphic work is three seconds: will someone scrolling on their phone stop and read it? I take the rules from the brand and the nerve from myself.", "I try not to repeat the same template every time; the brand’s language stays, the composition changes."]}, {"t": "Motion", "s": "Video editing, motion graphics", "q": "Where does the rhythm break?", "p": ["I start an edit with sound before picture. The places where speech takes a breath become the places to cut.", "Subtitles, sound effects and transitions aren’t decoration to me; they are small hooks that carry the viewer to the next second."]}, {"t": "Interface", "s": "UI / UX", "q": "Where does the user get stuck?", "p": ["Before drawing a screen I write the flow: who arrives, what they look for, where they give up.", "A good interface is one you don’t notice; but an interface without character is forgotten too."]}, {"t": "3D", "s": "Blender", "q": "Does the light tell the story?", "p": ["In Blender I spend as much time on light as on modelling. Form says what an object looks like; light says how it feels.", "I mostly use 3D as material that feeds my graphic and motion work."]}].forEach((o,i)=>Object.assign(fields[i],o));
 const FK={};fields.forEach(f=>FK[f.k]=f);
 $('#rows').innerHTML=fields.map((f,i)=>'<div class="row" data-k="'+f.k+'"><button class="rh" type="button" aria-expanded="false" id="r'+i+'"><h3>'+f.t+'</h3><span>'+f.s+'</span></button><div class="rb"><div><div class="rin"><div><p class="q">'+f.q+'</p>'+f.p.map(x=>'<p>'+x+'</p>').join('')+'</div><div class="art">'+media(f)+'</div></div></div></div></div>').join('');
 $$('.row').forEach(r=>{const b=r.querySelector('.rh');b.addEventListener('click',()=>{const o=r.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
@@ -336,6 +352,7 @@ const steps=[
  ['Daralt','daralt','Fikirleri ekran boyutunda, gerçek metinle, gerçek süreyle denerim. Kalan bir ya da iki yönü seçerim.'],
  ['Bitir','bitir','Detay zamanı: ritim, boşluk, renk, ses. Teslimden önce işi hiç görmemiş birine gösteririm.']
 ];
+if(EN)[["Listen", "Before the person commissioning the work, I listen to the people who will see it. I ask a few “why?”s to find what the brief leaves out."], ["Scatter", "I pour lots of ideas onto paper. The aim here isn’t to find the right one but to see the possibilities."], ["Narrow", "I test ideas at screen size, with real copy and real timing, then pick the one or two directions that remain."], ["Finish", "Time for detail: rhythm, space, colour, sound. Before delivery I show it to someone who has never seen it."]].forEach((o,i)=>{steps[i][0]=o[0];steps[i][2]=o[1]});
 $('#track').innerHTML=steps.map((s,i)=>'<article class="step"><div class="si">'+ill[s[1]]+'</div><b>'+(i+1)+'</b><div><h3>'+s[0]+'</h3><p>'+s[2]+'</p></div></article>').join('')+'<div style="flex:none;width:8vw"></div>';
 
 /* fragments */
@@ -353,7 +370,8 @@ const frags=[
  {t:'İzometrik oda',tags:['3B modelleme','Render','Topoloji'],img:'oda.webp',u:'251462885/zometrik-Oda-Low-Poly-Diorama-Modelleme-Calsmalar',a:'Güzel bir render’ın arkasında ne var?',b:'Kendimi geliştirmek için izometrik bir iç mekân ve low-poly diorama evler modelledim.',c:'Final render’ları tel kafes görünümleriyle yan yana koydum. Sadece sonucu değil, temiz topolojiyi de gösteriyorum.',cap:'3B modelleme final: perspektif render'},
  {t:'İllüstrasyon & reprodüksiyon',tags:['İllüstrasyon','Reprodüksiyon'],img:'mucha.webp',pos:'50% 22%',u:'251462965/lluestrasyon-Reprodueksiyon-Grafik-Tasarm-Calsmalar',a:'Göz ve el nasıl eğitilir?',b:'Okulda ve kişisel olarak özgün grafikler, dijital illüstrasyonlar ve sanatsal reprodüksiyonlar ürettim.',c:'Bugünkü bütün işlerimin altında duran temel bu.',cap:'Alfons Mucha’dan reprodüksiyon çalışması'}
 ];
-$('#frags').innerHTML=frags.map(f=>'<article class="frag fade"><div><div class="fmeta">'+f.tags.map(x=>'<span>'+x+'</span>').join('')+'</div><h3>'+f.t.replace(/ & /g,'\u00a0& ').split(' ').map(w=>'<span class="tw">'+w+'</span>').join('')+'</h3><dl><div><dt>Soru</dt><dd>'+f.a+'</dd></div><div><dt>Çalışma</dt><dd>'+f.b+'</dd></div><div><dt>Sonuç</dt><dd>'+f.c+'</dd></div></dl>'+(f.yt?'<a class="bh" href="https://www.youtube.com/watch?v='+f.yt+'">YouTube’da aç →</a> ':'')+(f.u?'<a class="bh" href="'+B+f.u+'">Behance’te gör →</a>':'')+'</div><div class="fv"><div class="art'+(f.yt&&!f.v?' ytbg" data-yt="'+f.yt+'"':'"')+'>'+media(f)+'</div><small>'+f.cap+'</small></div></article>').join('');
+if(EN)[{"tags": ["Reels", "Motion", "Instagram carousel", "Brand"], "a": "How does an education brand’s content stop someone scrolling their feed?", "b": "I built a series of reels and carousels with rhythmic editing, 3D layers and motion graphics, from drone-shot promos to the three-part “Why ABAKURS?” student stories. I used Premiere Pro, After Effects, Illustrator and Photoshop.", "c": "The brand language stays fixed, but every piece carries its own idea. None is a copy of the one before.", "cap": "Covers of the “Yerin Hazır” drone video and the final episode of “Why ABAKURS?”"}, {"t": "Nature and Human", "tags": ["Shooting", "Editing", "Colour"], "a": "How do you show the distance between a person and nature without a single word?", "b": "I shot it myself: empty swings, a walking figure, a cat and silhouettes against the sky. I graded it hard to split warm earth from cold sky.", "c": "Framing and colour tell the story, not dialogue.", "cap": "Visual Thinking course, 2024"}, {"t": "SteelSeries headphone ad", "tags": ["Commercial", "Shot list", "Sound design", "Editing"], "a": "At which moments of a gamer’s day is a headset there?", "b": "I wrote a ten-scene shot list: starting with macro shots of the logo and the cushion texture, it follows a day through gaming, voice chat, music and wireless use. I designed the sound of every scene in the plan as well.", "c": "I showed the product inside a day, not as a feature list. The slogan says the same: “With you in every moment of the game.”", "cap": "Commercial for the SteelSeries Arctis Nova 1, Advertising course final project"}, {"t": "Telling a poem as a story", "tags": ["Short film", "Shooting", "Editing"], "a": "How do you visualise what a poem means without repeating its words?", "b": "While the poem is read in the background, the screen shows not the lines but their meaning: a reflection in a puddle, a walking shadow.", "c": "The voice says the poem; the image shows what it means. Layered together, the poem is read a second time.", "cap": "Poem visualisation"}, {"t": "Detective of the Dark City", "tags": ["Level design", "Game UI", "Assets", "Graduation project"], "a": "How does a noir film atmosphere fit on a phone screen?", "b": "I was the team’s level designer. I planned the level layouts, environment assets and in-game scenes, and designed the inventory screens, icon sets and in-game UI.", "c": "We built the visual language and the game mechanics together. I made sure everything, from interface to locations, looked like it belonged to the same dark city.", "cap": "Team project with Batuhan Ay and Muhammet Emin Karaduman. Shown: chapter 2, the detective’s office."}, {"t": "Prusias ancient city", "tags": ["Brochure", "Print", "Culture"], "a": "How can an ancient city’s brochure open like a gate rather than a pile of stones?", "b": "I designed the brochure as an arch that opens as it unfolds, placing the information inside the columns.", "c": "The brochure’s form comes from the architecture of the place it describes.", "cap": "Brochure mock-up"}, {"t": "Züber packaging design", "tags": ["Packaging", "Concept", "Typography"], "a": "How do you stand out on a crowded shelf without shouting?", "b": "I started from “less is more”: I cut the visual noise on the pack and brought the product’s natural ingredients and clear typography forward.", "c": "High contrast instead of decoration. A simple pack that reads from across the aisle.", "cap": "Personal concept packaging design for Züber"}, {"t": "AI-powered fitness", "tags": ["UI / UX", "Mobile", "Concept"], "a": "How can daily data like calories and distance be read at a glance?", "b": "I gathered all the data on a single dashboard. An AI coach gives feedback to correct your form during exercise.", "c": "A minimal, functional interface. It’s a draft, still at concept stage.", "cap": "cepteKoç: home, workouts and AI coach screens"}, {"t": "Interstellar title sequence", "tags": ["2D animation", "After Effects", "Title sequence"], "a": "How can a film’s opening be retold through a single silhouette?", "b": "I turned Interstellar’s opening titles into a 2D animation. A single figure passes through the film’s worlds: desert, glacier, ocean and space. I drew every scene by hand and animated it in After Effects, then added an effects and colour pass with dust storms, water and snow.", "c": "The figure stays the same; the world changes. The sequence sums up the film’s journey in half a minute.", "cap": "Interstellar title sequence, Moving Image course final project"}, {"t": "Isometric room", "tags": ["3D modelling", "Render", "Topology"], "a": "What’s behind a good render?", "b": "To improve my skills I modelled an isometric interior and low-poly diorama houses.", "c": "I put the final renders next to their wireframes, showing not just the result but clean topology.", "cap": "3D modelling final: perspective render"}, {"t": "Illustration & reproduction", "tags": ["Illustration", "Reproduction"], "a": "How do you train the eye and the hand?", "b": "At school and on my own I made original graphics, digital illustrations and art reproductions.", "c": "This is the foundation under all my work today.", "cap": "Reproduction study after Alphonse Mucha"}].forEach((o,i)=>Object.assign(frags[i],o));
+$('#frags').innerHTML=frags.map(f=>'<article class="frag fade"><div><div class="fmeta">'+f.tags.map(x=>'<span>'+x+'</span>').join('')+'</div><h3>'+f.t.replace(/ & /g,'\u00a0& ').split(' ').map(w=>'<span class="tw">'+w+'</span>').join('')+'</h3><dl><div><dt>'+LB[0]+'</dt><dd>'+f.a+'</dd></div><div><dt>'+LB[1]+'</dt><dd>'+f.b+'</dd></div><div><dt>'+LB[2]+'</dt><dd>'+f.c+'</dd></div></dl>'+(f.yt?'<a class="bh" href="https://www.youtube.com/watch?v='+f.yt+'">'+LB[3]+'</a> ':'')+(f.u?'<a class="bh" href="'+B+f.u+'">'+LB[4]+'</a>':'')+'</div><div class="fv"><div class="art'+(f.yt&&!f.v?' ytbg" data-yt="'+f.yt+'"':'"')+'>'+media(f)+'</div><small>'+f.cap+'</small></div></article>').join('');
 
 /* yol */
 const yol=[
@@ -364,6 +382,7 @@ const yol=[
  ['2022–23','Junior Graphic Designer','Tasarım Reklam, Düzce','Sosyal medya gönderileri, kurumsal kimlik materyalleri ve vektörel illüstrasyonlar tasarladım. Photoshop ve Illustrator ile baskıya ve dijitale hazır dosyalar hazırladım; revizyonları müşteri geri bildirimine göre yönetip işleri zamanında teslim ettim.'],
  ['2022–26','Görsel İletişim Tasarımı','Lisans, Düzce Üniversitesi','Eğitimim boyunca birçok farklı alanda çalıştım. Kamera ve ışık kullanımı, süreç yönetimi, kurumsal kimlik tasarımı, video kurgu ve motion graphics üzerine eğitim aldım; bir işi baştan sona planlamayı burada öğrendim.']
 ];
+if(EN)[["2026", "Freelance Social Media Specialist", "Freelance", "I design social media content, edit reels and plan content for brands."], ["2026", "Level Designer", "Detective of the Dark City, game development project", "I planned level layouts, environment assets and in-game scenes, and designed inventory screens, icon sets and interfaces, keeping the visuals consistent with the team."], ["2025", "Video Production Intern", "MediaGrafi, Düzce · June–July", "I edited videos and created motion graphics for social media. On shoots I helped set up camera, lighting and equipment, and contributed to footage selection and colour grading."], ["2023", "Computer-Aided Advertising and Design", "Certificate approved by the Turkish Ministry of Education", "Focused on Photoshop and CorelDRAW."], ["2022–23", "Junior Graphic Designer", "Tasarım Reklam, Düzce", "I designed social media posts, corporate identity materials and vector illustrations, prepared print- and web-ready files in Photoshop and Illustrator, and managed revisions based on client feedback to deliver on time."], ["2022–26", "Visual Communication Design", "BA, Düzce University", "During my studies I worked across many fields, training in camera and lighting, process management, corporate identity design, video editing and motion graphics; this is where I learned to plan a project from start to finish."]].forEach((o,i)=>{yol[i]=o});
 $('#yr').innerHTML=yol.map(y=>'<div class="yr fade"><b>'+y[0]+'</b><h3>'+y[1]+'<span>'+y[2]+'</span></h3><p>'+y[3]+'</p></div>').join('');
 $('#tools').innerHTML=['Photoshop','Illustrator','InDesign','Premiere Pro','After Effects','XD','Blender'].map((t,i)=>'<span>'+t+'</span>').join('');
 /* youtube: silent looping preview, loaded when the card comes into view */
@@ -381,6 +400,7 @@ const notes=[
  ['Kötü fikir listesi','İlk on fikir genelde kötüdür. Onları yazmadan on birinciye gelinmiyor.'],
  ['Işık = his','Blender’da öğrendim, afişte de geçerli.']
 ];
+if(EN)[["Sound first.", "I start an edit with the music and the voice. The picture falls into place after."], ["Three-second rule", "If someone scrolling doesn’t stop, it doesn’t matter how beautiful it is."], ["Not the same.", "The brand language stays; every design carries its own idea."], ["Space is content", "The easiest way to make something bigger is to clear the space around it."], ["Bad idea list", "The first ten ideas are usually bad. You don’t reach the eleventh without writing them down."], ["Light = feeling", "I learned it in Blender; it works on posters too."]].forEach((o,i)=>{if(notes[i])notes[i]=o});
 const pos=[[2,6],[30,2],[58,10],[8,46],[40,42],[68,50]];
 $('#board').innerHTML=notes.map((c,i)=>'<div class="card" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%;transform:rotate('+((i%3-1)*4)+'deg)"><b>'+c[0]+'</b>'+c[1]+''+'</div>').join('');
 
@@ -406,7 +426,7 @@ addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){ct=setTimeout(()=>c
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('.fade,#parcalar .ln,#yol .ln,#defter .ln,#iletisim .ln').forEach(el=>io.observe(el));
-setTimeout(()=>$$('#top .fade').forEach(el=>el.classList.add('in')),reduce?0:2700);
+setTimeout(()=>$$('#top .fade').forEach(el=>el.classList.add('in')),reduce||NP?200:2700);
 
 /* manifesto words */
 const man=$('#man');
@@ -426,7 +446,7 @@ const onScroll=()=>{
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
 /* copy */
-$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('emirkarapinardesign@gmail.com');e.target.textContent='Kopyalandı ✓'}catch(_){e.target.textContent='emirkarapinardesign@gmail.com'}});
+$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('emirkarapinardesign@gmail.com');e.target.textContent=LB[5]}catch(_){e.target.textContent='emirkarapinardesign@gmail.com'}});
 }
 </script>
 <style>/* MOBILE-FIX */
