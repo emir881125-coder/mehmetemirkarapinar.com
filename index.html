@@ -95,7 +95,7 @@ nav .logo{font-weight:600}
 <span class="chip l" style="left:66%;top:40%" data-en="pen &amp;amp; paper">kâğıt & kalem</span>
 <span class="chip o" style="left:78%;top:30%" data-en="lots of tea">bol çay</span>
 <div class="wrap">
-<h1><span class="ln"><span data-en="I design">Nereye bakacağını</span></span><span class="ln"><span data-en="&lt;em&gt;where you look.&lt;/em&gt;"><em>tasarlıyorum.</em></span></span></h1>
+<h1><span class="ln"><span data-en="I design">Nereye <span class="w2">bakacağını</span></span></span><span class="ln"><span data-en="&lt;em&gt;where you look.&lt;/em&gt;"><em>tasarlıyorum.</em></span></span></h1>
 <div class="hfoot fade">
 <p data-en="I’m Emir, a visual communication designer moving between graphics, motion, interfaces and 3D.">Ben Emir. Görsel iletişim tasarımcısıyım; grafik, hareket, arayüz ve 3B arasında gidip geliyorum.</p>
 <p data-en="This isn’t a gallery. It’s a notebook of the questions, attempts and decisions behind the work.">Bu bir galeri değil. İşlerin arkasındaki soruları, denemeleri ve kararları topladığım bir defter.</p>
@@ -392,7 +392,7 @@ const ytio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retu
 /* fit project titles: shrink until the longest word fits on one line */
 const fitT=()=>{const hs=$$('.frag h3');hs.forEach(h=>h.style.fontSize='');let k=1;hs.forEach(h=>{const w=h.clientWidth;h.querySelectorAll('.tw').forEach(t=>{const r=w/t.scrollWidth;if(r<k)k=r})});const fs=parseFloat(getComputedStyle(hs[0]).fontSize)*Math.min(1,k*0.97);hs.forEach(h=>h.style.fontSize=fs+'px')};
 const fitH=()=>{const h=$('#top h1');h.style.fontSize='';const w=h.clientWidth;let m=0;h.querySelectorAll('.ln>span').forEach(t=>{m=Math.max(m,t.scrollWidth)});if(m>w)h.style.fontSize=parseFloat(getComputedStyle(h).fontSize)*w/m*.98+'px'};
-document.fonts.ready.then(()=>{fitT();fitH()});addEventListener('resize',()=>{fitT();fitH()});fitH();
+document.fonts.ready.then(()=>{fitT();fitH()});addEventListener('resize',()=>{fitT();fitH()});fitH();setTimeout(fitH,1400);
 /* notebook cards */
 const notes=[
  ['Önce ses.','Kurguya müzikten ve konuşmadan başlıyorum. Görüntü sonra yerine oturuyor.'],
@@ -458,7 +458,7 @@ $('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writ
 #top{padding-top:84px}
 #top .chip{padding:7px 13px;font-size:12.5px}
 .hsun{width:150px;right:-30px;top:9vh}
-#top h1{font-size:clamp(40px,17vw,96px)}#top h1 .ln>span{white-space:normal}
+#top h1{font-size:clamp(40px,17vw,96px)}#top h1 .w2{display:block}
 .hfoot{gap:14px;margin-top:24px;font-size:15px}
 .board{height:auto;display:grid;gap:16px;margin-top:28px;padding-bottom:64px}
 .card{position:relative;left:auto!important;top:auto!important;width:100%;cursor:grab;touch-action:pan-y}
